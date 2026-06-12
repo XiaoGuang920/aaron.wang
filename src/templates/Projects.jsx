@@ -5,6 +5,7 @@ import Header from './Header';
 import Footer from './Footer';
 import Menu from "./Menu";
 import Project from './Project';
+import { withBasePath } from "../utils/basePath";
 
 // stylesheet
 import '../styles/Projects.css';
@@ -39,7 +40,7 @@ function Projects()
                 let pined_projects_response = null;
                 
                 if (pined_project_list === null) {
-                    pined_projects_response = await fetch(`${process.env.PUBLIC_URL}/data/pined_projects.json`, {
+                    pined_projects_response = await fetch(withBasePath('/data/pined_projects.json'), {
                         headers: {
                             'Content-Type': 'application/json',
                             'Accept': 'application/json'

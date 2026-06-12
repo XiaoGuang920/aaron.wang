@@ -2,6 +2,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowRight } from '@fortawesome/free-solid-svg-icons';
 
 import useElementOnScreen from '../libraries/UseElementOnScreen';
+import { withBasePath } from "../utils/basePath";
 
 import '../styles/Project.css';
 
@@ -28,7 +29,7 @@ function Project({project})
             </div>
 
             <div className="cover-img">
-                <img src={`${process.env.PUBLIC_URL}/images/${project.image}`} alt={project.name}/>
+                <img src={withBasePath(`/images/${project.image}`)} alt={project.name}/>
             </div>
         </div>
     );

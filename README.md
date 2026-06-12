@@ -6,6 +6,7 @@
 - **CSS**
 - **JavaScript**
 - **React**
+- **Vite**
 - **Three.js**
 - **OpenStreet Map**
 - **JSON Data Format**

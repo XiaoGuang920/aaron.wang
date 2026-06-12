@@ -2,7 +2,7 @@
 module.exports = {
   content: [
     './src/**/*.{js,jsx,ts,tsx,css}',
-    './public/index.html',
+    './index.html',
   ],
   theme: {
     extend: {
@@ -10,4 +10,3 @@ module.exports = {
   },
   plugins: [],
 }
-

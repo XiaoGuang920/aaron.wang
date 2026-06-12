@@ -1,25 +1,39 @@
 #header {
+    width: min(calc(100% - 2rem), 1120px);
+    background:
+        linear-gradient(135deg, rgba(255, 255, 255, .2), rgba(255, 255, 255, .055) 42%, rgba(255, 255, 255, .12)),
+        linear-gradient(180deg, rgba(255, 255, 255, .08), rgba(20, 31, 44, .08));
+    border: 1px solid rgba(255, 255, 255, .34);
+    box-shadow:
+        0 18px 42px rgba(0, 0, 0, .18),
+        0 2px 8px rgba(255, 255, 255, .1),
+        inset 0 1px 1px rgba(255, 255, 255, .72),
+        inset 0 -18px 28px rgba(8, 20, 34, .12),
+        inset 16px 0 28px rgba(255, 255, 255, .055),
+        inset -16px 0 28px rgba(95, 174, 255, .065);
+    backdrop-filter: blur(24px) saturate(1.55) brightness(1.04) contrast(1.05);
+    -webkit-backdrop-filter: blur(24px) saturate(1.55) brightness(1.04) contrast(1.05);
+
     @apply
-        2xl:w-full
-        xl:w-full
-        w-11/12
-        h-14
-        lg:h-20
-        md:h-14
-        sm:h-14
+        h-20
+        lg:h-24
+        md:h-20
+        sm:h-20
         absolute
         top-6
         left-2/4
-        -translate-x-1/2 
+        -translate-x-1/2
         translate-y-0
-        not-italic 
-        text-base 
+        not-italic
+        text-base
         font-medium
-        bg-gray-100
-        px-2
-        rounded
+        px-3
+        box-border
+        rounded-[2rem]
+        overflow-hidden
+        isolate
         z-50;
-    
+
     animation: headerFadeIn .8s ease-in-out, headerTranslateIn .8s ease-in-out;
 }
 
@@ -41,10 +55,109 @@
     }
 }
 
+#header::before {
+    content: "";
+    background:
+        linear-gradient(115deg, rgba(255, 255, 255, .72), rgba(255, 255, 255, .18) 16%, transparent 36%),
+        linear-gradient(90deg, rgba(255, 255, 255, .26), transparent 19%, transparent 82%, rgba(255, 255, 255, .22)),
+        linear-gradient(180deg, rgba(255, 255, 255, .16), transparent 42%);
+    box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, .13),
+        inset 0 14px 24px rgba(255, 255, 255, .08),
+        inset 0 -1px 0 rgba(255, 255, 255, .18);
+
+    @apply
+        absolute
+        inset-[1px]
+        rounded-[calc(2rem-1px)]
+        pointer-events-none
+        opacity-90;
+}
+
+#header::after {
+    content: "";
+    background:
+        radial-gradient(ellipse at 18% 28%, rgba(255, 255, 255, .28), transparent 24%),
+        radial-gradient(ellipse at 84% 68%, rgba(109, 203, 255, .18), transparent 26%),
+        linear-gradient(100deg, transparent 10%, rgba(255, 255, 255, .11) 36%, transparent 54%);
+    filter: blur(8px);
+    mix-blend-mode: screen;
+
+    @apply
+        absolute
+        inset-0
+        pointer-events-none
+        opacity-60;
+}
+
+#header .header-scene {
+    @apply
+        absolute
+        inset-0
+        pointer-events-none;
+    opacity: .28;
+}
+
+#header .header-scene-fallback {
+    background:
+        radial-gradient(ellipse at 18% 28%, rgba(255, 255, 255, .16), transparent 22%),
+        radial-gradient(ellipse at 84% 68%, rgba(159, 222, 255, .12), transparent 24%);
+    filter: blur(12px);
+
+    @apply
+        absolute
+        inset-0
+        pointer-events-none;
+}
+
+#header .header-noise {
+    background-image:
+        radial-gradient(circle at 20% 25%, rgba(255, 255, 255, .45) 0 1px, transparent 1.4px),
+        radial-gradient(circle at 72% 62%, rgba(255, 255, 255, .26) 0 1px, transparent 1.5px);
+    background-size: 96px 72px, 118px 84px;
+    mask-image: linear-gradient(90deg, transparent, black 20%, black 80%, transparent);
+    opacity: .055;
+
+    @apply
+        absolute
+        inset-0
+        pointer-events-none;
+}
+
+#header .header-content {
+    @apply
+        relative
+        z-10
+        h-full
+        flex
+        items-center
+        justify-between
+        gap-4;
+}
+
+#header .brand {
+    @apply
+        bg-transparent
+        border-none
+        p-0
+        flex
+        items-center
+        text-left
+        cursor-pointer;
+}
+
 #header .logo {
-    @apply 
-        h-full 
-        float-left;
+    filter:
+        drop-shadow(0 7px 14px rgba(0, 0, 0, 0.12))
+        drop-shadow(0 0 18px rgba(255, 255, 255, 0.18));
+
+    @apply
+        h-16
+        w-16
+        lg:h-20
+        lg:w-20
+        shrink-0
+        object-contain;
 }
 
 #header .link {
@@ -53,15 +166,69 @@
         lg:flex
         md:hidden
         sm:hidden
-        h-full 
-        float-right 
-        text-base
-        lg:text-2xl
-        md:text-xl
-        sm:text-xl
-        text-gray-600
-        mr-4
         items-center
-        gap-6
-        cursor-pointer;
+        gap-3;
+}
+
+#header .link button {
+    color: rgba(247, 252, 255, .94);
+    background:
+        linear-gradient(145deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .045)),
+        linear-gradient(180deg, rgba(255, 255, 255, .045), rgba(0, 0, 0, .055));
+    border: 1px solid rgba(255, 255, 255, .22);
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, .32),
+        inset 0 -8px 14px rgba(0, 0, 0, .08),
+        0 8px 18px rgba(4, 10, 18, .08);
+    backdrop-filter: blur(14px) saturate(1.35);
+    -webkit-backdrop-filter: blur(14px) saturate(1.35);
+
+    @apply
+        border
+        rounded-full
+        px-4
+        py-2
+        text-sm
+        xl:text-lg
+        font-medium
+        bg-transparent
+        cursor-pointer
+        transition-all
+        duration-300;
+}
+
+#header .link button:hover {
+    color: rgba(255, 255, 255, 1);
+    transform: translateY(-1px);
+    border-color: rgba(255, 255, 255, .34);
+    background:
+        linear-gradient(145deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, .07)),
+        linear-gradient(180deg, rgba(255, 255, 255, .065), rgba(0, 0, 0, .045));
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, .46),
+        inset 0 -9px 16px rgba(0, 0, 0, .06),
+        0 14px 26px rgba(64, 165, 255, .1);
+}
+
+#header .link button:focus-visible,
+#header .brand:focus-visible {
+    outline: 2px solid rgba(122, 227, 255, 0.9);
+    outline-offset: 3px;
+}
+
+@media (max-width: 1023px) {
+    #header {
+        border-radius: 1.5rem;
+
+        @apply
+            px-4;
+    }
+
+    #header::before {
+        border-radius: calc(1.5rem - 1px);
+    }
+
+    #header .header-noise {
+        opacity: .08;
+    }
 }

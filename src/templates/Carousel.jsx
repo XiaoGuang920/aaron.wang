@@ -5,6 +5,7 @@ import {
   faArrowLeftLong,
   faArrowRightLong,
 } from "@fortawesome/free-solid-svg-icons";
+import { withBasePath } from "../utils/basePath";
 
 import "../styles/Carousel.css";
 
@@ -95,7 +96,7 @@ function Carousel({ projects }) {
           </div>
           <div className="cover-img">
             <img
-              src={`${process.env.PUBLIC_URL}/images/${project.image}`}
+              src={withBasePath(`/images/${project.image}`)}
               alt={project.name}
             />
           </div>

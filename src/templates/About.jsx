@@ -6,13 +6,19 @@ import Footer from "./Footer";
 import Menu from "./Menu";
 import Map from "./Map";
 import Carousel from "./Carousel";
-import WaterDrop from "./WaterDrop";
+import AboutDotField from "./AboutDotField";
+import { withBasePath } from "../utils/basePath";
 
 // stylesheet
 import "../styles/About.css";
 
 // image
 import about_img from "../images/about.png";
+
+const skillImages = import.meta.glob("../images/*", {
+  eager: true,
+  import: "default",
+});
 
 function About() {
   const about_ref = useRef(null);
@@ -126,20 +132,17 @@ function About() {
         let pined_projects_response = null;
 
         if (frontend_skill_list === null || backend_skill_list === null) {
-          skills_response = await fetch(
-            `${process.env.PUBLIC_URL}/data/skills.json`,
-            {
-              headers: {
-                "Content-Type": "application/json",
-                Accept: "application/json",
-              },
+          skills_response = await fetch(withBasePath("/data/skills.json"), {
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json",
             },
-          );
+          });
         }
 
         if (pined_project_list === null) {
           pined_projects_response = await fetch(
-            `${process.env.PUBLIC_URL}/data/pined_projects.json`,
+            withBasePath("/data/pined_projects.json"),
             {
               headers: {
                 "Content-Type": "application/json",
@@ -202,15 +205,14 @@ function About() {
       <Header />
 
       <section className="about" ref={about_ref}>
+        <AboutDotField targetRef={about_ref} />
         <div className="about-img">
           <img src={about_img} alt="about" />
         </div>
 
         <div className="about-desc">
           <div className="name">Aaron Wang 王仁哲</div>
-          <div className="hash-tag">
-            Software Engineer | Full Stack Developer | Cloud Architect
-          </div>
+          <div className="hash-tag">Software Engineer | Cloud Architect</div>
           <div className="title">Hi👋&ensp;我是王仁哲，是一位軟體工程師</div>
           <div className="content">
             <span>
@@ -219,7 +221,6 @@ function About() {
             <span>有任何相關想實現的藍圖都歡迎聯繫～</span>
           </div>
         </div>
-        <WaterDrop targetRef={about_ref} />
       </section>
 
       <section className="function-block">
@@ -229,7 +230,7 @@ function About() {
               <div className="skill-title">Frontend Skills</div>
               <div className="skill-content">
                 {frontend_skill_list.map((skill, index) => {
-                  const img_path = require(`../images/${skill.image}`);
+                  const img_path = skillImages[`../images/${skill.image}`];
                   return (
                     <div className="skill-icon" key={index}>
                       <img src={img_path} alt={skill.name} />
@@ -245,7 +246,7 @@ function About() {
               <div className="skill-title">Backend Skills</div>
               <div className="skill-content">
                 {backend_skill_list.map((skill, index) => {
-                  const img_path = require(`../images/${skill.image}`);
+                  const img_path = skillImages[`../images/${skill.image}`];
                   return (
                     <div className="skill-icon" key={index}>
                       <img src={img_path} alt={skill.name} />
@@ -287,7 +288,7 @@ function About() {
               <div className="service-frame" key={index}>
                 <div className="card">
                   <img
-                    src={`${process.env.PUBLIC_URL}/images/${service.background}`}
+                    src={withBasePath(`/images/${service.background}`)}
                     alt={service.title}
                   />
                 </div>
@@ -297,7 +298,7 @@ function About() {
                 </div>
                 <div className="levitate-img">
                   <img
-                    src={`${process.env.PUBLIC_URL}/images/${service.levitate}`}
+                    src={withBasePath(`/images/${service.levitate}`)}
                     alt={service.title}
                   />
                 </div>
