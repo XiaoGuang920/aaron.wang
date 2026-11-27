@@ -1,22 +1,65 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-Hant">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
-    <meta name="description" content="Aaron Wang's Portfolio" />
+    <!-- 字型直接在 head 預先連線並載入，不再由 CSS @import 串接，首次開站少一次等待 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&display=swap"
+    />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0f14" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f5f0" />
+    <meta
+      name="description"
+      content="王仁哲（Aaron Wang），高級軟體工程師。我打造讓 AI Agent 可靠運作的系統：雲端架構、資料管線與知識圖譜。"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Aaron Wang 王仁哲" />
+    <meta
+      property="og:description"
+      content="Senior Software Engineer who builds systems that let AI agents work reliably: cloud architecture, data pipelines and knowledge graphs."
+    />
+    <meta property="og:url" content="https://xiaoguang920.github.io/aaron.wang/" />
+    <meta name="twitter:card" content="summary" />
     <meta
       name="google-site-verification"
       content="QaTwW2QPdeki4Mem22kdokxWc07-Ad1HcdDIYOXt8mE"
     />
-    <script
-      src="https://kit.fontawesome.com/95f3ce1edc.js"
-      crossorigin="anonymous"
-    ></script>
-    <link rel="apple-touch-icon" href="/logo192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.json" />
-    <title>Aaron Wang's Portfolio</title>
+    <title>Aaron Wang 王仁哲</title>
+    <script>
+      // 在畫面渲染前套用主題與語言，避免閃色（與 src/theme/useTheme.js、LanguageProvider 共用 key）
+      (function () {
+        try {
+          var theme = localStorage.getItem("theme");
+          if (theme === "light" || theme === "dark") {
+            document.documentElement.setAttribute("data-theme", theme);
+          }
+          var lang = localStorage.getItem("lang");
+          if (lang === "en") document.documentElement.lang = "en";
+        } catch (e) {}
+      })();
+
+      // GitHub Pages 深層連結：404.html 會把路徑轉成 ?/work/slug，這裡還原回真正的網址
+      (function (l) {
+        if (l.search[1] === "/") {
+          var decoded = l.search
+            .slice(1)
+            .split("&")
+            .map(function (s) {
+              return s.replace(/~and~/g, "&");
+            })
+            .join("?");
+          window.history.replaceState(null, null, l.pathname.slice(0, -1) + decoded + l.hash);
+        }
+      })(window.location);
+    </script>
     <script
       async
       src="https://www.googletagmanager.com/gtag/js?id=G-LY25243VF5"

@@ -1,190 +1,304 @@
-@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@100..900&display=swap');
+@import 'tailwindcss';
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* ---------------------------------------------------------------
+   Design tokens — 深色「夜間訊號」/ 淺色「紙與光」
+   --light      琥珀光：節點、主要 CTA、目前位置（面積要小）
+   --light-ink  琥珀用在文字時（淺色版壓深以達 4.5:1）
+   --signal     資料連線與技術標籤，不當按鈕色
+---------------------------------------------------------------- */
+:root {
+  --bg: #0b0f14;
+  --surface: #121922;
+  --surface-2: #1a2330;
+  --border: #243041;
+  --text: #e8ecf1;
+  --text-muted: #93a0b1;
+  --light: #f5b544;
+  --light-ink: #f5b544;
+  --on-light: #1a1206;
+  --signal: #5cc8e8;
+  --glow: rgba(245, 181, 68, 0.22);
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 12px 32px -16px rgba(0, 0, 0, 0.6);
 
-@layer utilities {
-    .w-lg-gap-half {
-        width: calc((100% - 2rem) / 4 * 2);
-    }
+  --font-display: 'Inter Tight', 'Inter', 'Noto Sans TC', system-ui, sans-serif;
+  --font-body: 'Inter', 'Noto Sans TC', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
-    .w-lg-gap-three {
-        width: calc((100% - 2rem) / 4 * 1);
-    }
+  --page-max: 80rem;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --radius: 14px;
+  --radius-sm: 8px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
-    .w-md-gap-half {
-        width: calc((100% - 1rem) / 2);
-    }
-
-    .w-2-full {
-        width: 200%;
-    }
-
-    .h-lg-carousel {
-        height: 45rem;
-    }
-
-    .w-lg-carousel-slide {
-        width: calc(50% - 20rem);
-    }
-
-    .h-lg-carousel-slide {
-        height: calc(50% - 3rem);
-    }
-
-    .w-lg-carousel-slide-active {
-        width: 60rem;
-    }
-
-    .h-lg-carousel-slide-active {
-        height: calc(100% - 3rem);
-    }
-
-    .h-md-carousel-slide {
-        height: 30rem;
-    }
-
-    .h-base-carousel-slide {
-        height: 31rem;
-    }
+  color-scheme: dark;
 }
 
-:root {
-    --clr-black: #000000;
-    --clr-white: #ffffff;
-    --clr-gray-100: #f8f9fa;
-    --clr-gray-200: #e9ecef;
-    --clr-gray-300: #dee2e6;
-    --clr-gray-400: #ced4da;
-    --clr-gray-500: #adb5bd;
-    --clr-gray-600: #6c757d;
-    --clr-gray-700: #495057;
-    --clr-gray-800: #343a40;
-    --clr-gray-900: #212529;
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) {
+    --bg: #f7f5f0;
+    --surface: #ffffff;
+    --surface-2: #efece4;
+    --border: #ddd8cc;
+    --text: #161b22;
+    --text-muted: #586170;
+    --light: #f0a830;
+    --light-ink: #8f5400;
+    --on-light: #1a1206;
+    --signal: #1f6f8b;
+    --glow: rgba(240, 168, 48, 0.25);
+    --shadow: 0 1px 2px rgba(22, 27, 34, 0.04), 0 12px 32px -18px rgba(22, 27, 34, 0.18);
+    color-scheme: light;
+  }
+}
 
-    --clr-blue-100: #ebf8ff;
-    --clr-blue-200: #bee3f8;
-    --clr-blue-300: #90cdf4;
-    --clr-blue-400: #63b3ed;
-    --clr-blue-500: #4299e1;
-    --clr-blue-600: #3182ce;
-    --clr-blue-700: #2b6cb0;
-    --clr-blue-800: #2c5282;
-    --clr-blue-900: #2a4365;
+:root[data-theme='light'] {
+  --bg: #f7f5f0;
+  --surface: #ffffff;
+  --surface-2: #efece4;
+  --border: #ddd8cc;
+  --text: #161b22;
+  --text-muted: #586170;
+  --light: #f0a830;
+  --light-ink: #8f5400;
+  --on-light: #1a1206;
+  --signal: #1f6f8b;
+  --glow: rgba(240, 168, 48, 0.25);
+  --shadow: 0 1px 2px rgba(22, 27, 34, 0.04), 0 12px 32px -18px rgba(22, 27, 34, 0.18);
+  color-scheme: light;
+}
 
-    --clr-primary: var(--clr-blue-500);
-    --clr-secondary: var(--clr-gray-600);
-    --clr-success: #28a745;
-    --clr-danger: #dc3545;
-    --clr-warning: #ffc107;
-    --clr-info: var(--clr-blue-400);
-    --clr-light: var(--clr-gray-100);
-    --clr-dark: var(--clr-gray-900);
-
-    --clr-brand-primary: var(--clr-blue-700);
-    --clr-brand-secondary: var(--clr-gray-700);
-    --clr-brand-accent: #ffdd57;
-    --clr-text-primary: var(--clr-gray-900);
-    --clr-text-secondary: var(--clr-gray-700);
-    --clr-background-primary: var(--clr-white);
-    --clr-background-secondary: var(--clr-gray-100);
+/* ---------------- Base ---------------- */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
 body {
-    background-color: var(--clr-dark);
-
-    @apply
-        m-0
-        overflow-x-hidden;
-
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  transition: background-color 0.3s var(--ease), color 0.3s var(--ease);
 }
 
-body.no-scroll {
-    @apply overflow-hidden;
+:lang(zh-Hant) {
+  --font-display: 'Noto Sans TC', 'Inter Tight', system-ui, sans-serif;
+  --font-body: 'Noto Sans TC', 'Inter', system-ui, sans-serif;
 }
 
-code {
-    font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+::selection {
+  background: var(--light);
+  color: var(--on-light);
 }
 
-:lang(en) {
-    font-family: 'Oswald', sans-serif;
+a {
+  color: inherit;
+  text-decoration: none;
 }
 
-:lang(zh) {
-    font-family: 'Noto Sans TC', sans-serif;
+/* 焦點框用 --light-ink：淺色主題的琥珀 #f0a830 對底色只有約 1.9:1，壓深後才過 3:1 */
+:focus-visible {
+  outline: 2px solid var(--light-ink);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
 #root {
-    color: var(--clr-light);
-
-    @apply
-        min-h-svh
-        overflow-hidden;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
 }
 
-#root .container {
-    @apply
-        relative
-        min-h-screen
-        mx-auto
-        pl-8
-        pr-8
-        xl:pl-0
-        xl:pr-0
-        2xl:pl-0
-        2xl:pr-0
-        md:pl-10
-        md:pr-10
-        pb-32;
+/* ---------------- Layout primitives ---------------- */
+.page {
+  width: 100%;
+  max-width: calc(var(--page-max) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
 }
 
-/* -------- Animation -------- */
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-    }
-    to {
-        opacity: 1;
-    }
+.section {
+  padding-block: clamp(4.5rem, 11vw, 8rem);
 }
 
-@keyframes upTranslateIn {
-    from {
-        transform: translateY(20px);
-    }
-    to {
-        transform: translateY(0);
-    }
+.section + .section {
+  border-top: 1px solid var(--border);
 }
 
-@keyframes downTranslateIn {
-    from {
-        transform: translateY(-20px);
-    }
-    to {
-        transform: translateY(0);
-    }
+.section-head {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 44rem;
+  margin-bottom: clamp(2rem, 5vw, 3.5rem);
 }
 
-@keyframes leftTranslateIn {
-    from {
-        transform: translateX(20px);
-    }
-    to {
-        transform: translateX(0);
-    }
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--signal);
 }
 
-@keyframes rightTranslateIn {
-    from {
-        transform: translateX(-20px);
-    }
-    to {
-        transform: translateX(0);
-    }
+.section-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.75rem, 3.6vw, 2.6rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.section-lead {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  text-wrap: pretty;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  background: var(--surface);
+  white-space: nowrap;
+}
+
+/* ---------------- Buttons ---------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.6rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font: 500 0.95rem/1 var(--font-body);
+  cursor: pointer;
+  transition: transform 0.18s var(--ease), background-color 0.2s, border-color 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--text-muted);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-primary {
+  background: var(--light);
+  border-color: var(--light);
+  color: var(--on-light);
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  border-color: var(--light);
+  box-shadow: 0 0 0 6px var(--glow);
+}
+
+.link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.3s var(--ease);
+}
+
+.link-underline:hover {
+  background-size: 100% 1px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--light);
+  color: var(--on-light);
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------------- 主題切換：新主題從按鈕擴散開來 ---------------- */
+/* 切換期間關掉一般的顏色漸變（擴散動畫已負責），只保留按鈕圖示本身的變形 */
+.theme-switching,
+.theme-switching *:not(.theme-icon, .theme-icon *) {
+  transition: none !important;
+}
+
+.theme-switching::view-transition-old(root),
+.theme-switching::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+.theme-switching::view-transition-new(root) {
+  animation: theme-reveal 0.75s var(--ease);
+}
+
+/* 換頁：瀏覽器預設的交叉淡化，縮短到 0.2 秒 */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.2s;
+  animation-timing-function: var(--ease);
+}
+
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0 at var(--vt-x) var(--vt-y));
+  }
+  to {
+    clip-path: circle(var(--vt-r) at var(--vt-x) var(--vt-y));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
 }
