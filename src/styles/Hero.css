@@ -1,0 +1,407 @@
+.hero {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  min-height: calc(100svh - 4rem);
+  padding-block: clamp(3rem, 8vh, 6rem) clamp(2rem, 5vh, 3.5rem);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* 細網格：呼應顯示器像素，只在背景淡淡出現 */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 56px 56px;
+  opacity: 0.35;
+  mask-image: radial-gradient(ellipse 80% 70% at 70% 40%, #000 20%, transparent 75%);
+}
+
+.light-graph {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  /* 背景只當底：前景已有作品圖譜，這裡壓淡，左側留給文字 */
+  opacity: 0.5;
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.35) 30%, #000 60%);
+}
+
+/* 12 欄：文字 6 欄、圖譜 6 欄，成果數字橫跨整列貼在底部 */
+.hero-inner {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: 1fr auto;
+  column-gap: 1.5rem;
+  row-gap: clamp(2.5rem, 6vh, 4rem);
+  align-items: center;
+}
+
+.hero-text {
+  grid-column: 1 / span 6;
+  display: grid;
+  gap: 1.1rem;
+  justify-items: start;
+}
+
+.hero-visual {
+  grid-column: 7 / -1;
+}
+
+/* ---------------- 作品圖譜 ---------------- */
+.hero-graph svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.hg-edge {
+  stroke: var(--signal);
+  stroke-width: 1;
+  opacity: 0.3;
+  transition: opacity 0.3s, stroke 0.3s;
+}
+
+.hg-trunk {
+  stroke: var(--signal);
+  stroke-width: 1.5;
+  opacity: 0.5;
+  transition: opacity 0.3s, stroke 0.3s;
+}
+
+.hg-pulse {
+  stroke: var(--light);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 5 95;
+  stroke-dashoffset: 100;
+  animation: hg-pulse 3.2s linear infinite;
+}
+
+.hg-skill circle {
+  fill: var(--text-muted);
+  transition: fill 0.3s;
+}
+
+.hg-skill-label {
+  font: 500 12px var(--font-mono);
+  fill: var(--text-muted);
+  transition: fill 0.3s;
+}
+
+.hg-hub-ring {
+  fill: none;
+  stroke: var(--light);
+  stroke-width: 1;
+  opacity: 0.4;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hg-ring 3.2s var(--ease) infinite;
+}
+
+.hg-hub-glow,
+.hg-work-glow {
+  fill: var(--glow);
+}
+
+.hg-hub-core,
+.hg-work-core {
+  fill: var(--light);
+}
+
+.hg-hit {
+  fill: transparent;
+}
+
+.hg-work {
+  cursor: pointer;
+  outline: none;
+}
+
+.hg-work-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.3s var(--ease);
+}
+
+.hg-work-label {
+  font: 600 15px var(--font-body);
+  fill: var(--text);
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.hg-work:focus-visible .hg-hit {
+  stroke: var(--light-ink);
+  stroke-width: 2;
+}
+
+/* 指到某個作品：它的連線與技術亮成琥珀色，其他淡出 */
+.is-lit .hg-trunk,
+.hg-edge.is-lit {
+  stroke: var(--light);
+  opacity: 0.9;
+}
+
+.hg-skill.is-lit circle,
+.hg-skill.is-lit .hg-skill-label {
+  fill: var(--light-ink);
+}
+
+.hg-work.is-lit .hg-work-glow {
+  transform: scale(1.6);
+}
+
+.is-dim,
+.hg-edge.is-dim {
+  opacity: 0.25;
+}
+
+.hg-work.is-dim,
+.hg-skill.is-dim {
+  opacity: 0.45;
+}
+
+g.is-dim .hg-pulse {
+  opacity: 0;
+}
+
+/* ---------------- 成果數字 ---------------- */
+.hero-facts {
+  grid-column: 1 / -1;
+  align-self: end;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: 0;
+  padding: 1.5rem 0 0;
+  list-style: none;
+  border-top: 1px solid var(--border);
+}
+
+.hero-fact {
+  display: grid;
+  gap: 0.35rem;
+  align-content: start;
+}
+
+.hero-fact-value {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-fact:first-child .hero-fact-value {
+  color: var(--light-ink);
+}
+
+.hero-fact-label {
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.hero .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.hero-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--light);
+  box-shadow: 0 0 0 4px var(--glow);
+}
+
+.hero-name {
+  margin: 0.25rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2em 0.45em;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.75rem, 8vw, 5.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+
+.hero-alt {
+  font-size: 0.42em;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--text-muted);
+}
+
+.hero-role {
+  margin: 0;
+  font-size: clamp(0.85rem, 1.6vw, 0.95rem);
+  color: var(--signal);
+}
+
+.hero-intro {
+  margin: 0.5rem 0 0;
+  max-width: 38rem;
+  font-size: clamp(1.1rem, 2.1vw, 1.3rem);
+  line-height: 1.6;
+  color: var(--text);
+  text-wrap: pretty;
+}
+
+/* 文字時刻：Write 被劃掉，換成 Guide */
+.motto {
+  margin: 0.5rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.motto del {
+  position: relative;
+  text-decoration: none;
+  color: var(--text-muted);
+}
+
+.motto del::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  top: 52%;
+  height: 2px;
+  background: var(--text-muted);
+  transform-origin: left;
+  transform: scaleX(0);
+  animation: strike 0.5s var(--ease) 1.4s forwards;
+}
+
+.motto ins {
+  display: inline-block;
+  text-decoration: none;
+  font-weight: 500;
+  color: var(--light-ink);
+  opacity: 0;
+  translate: 0 6px;
+  animation: guide-in 0.5s var(--ease) 1.85s forwards;
+}
+
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+/* Hero 進場：只發生一次，依序淡入 */
+.hero-in {
+  opacity: 0;
+  translate: 0 12px;
+  animation: hero-in 0.8s var(--ease) forwards;
+  animation-delay: calc(var(--i, 0) * 90ms + 80ms);
+}
+
+/* 已經看過進場：直接停在完成狀態（包含座右銘的劃線） */
+.hero.is-entered .hero-in,
+.hero.is-entered .motto ins,
+.hero.is-entered .motto del::after {
+  animation: none;
+  opacity: 1;
+  translate: none;
+}
+
+.hero.is-entered .motto del::after {
+  transform: scaleX(1);
+}
+
+@keyframes hero-in {
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes hg-pulse {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes hg-ring {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+@keyframes strike {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes guide-in {
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* 平板以下：文字在上、圖譜在下 */
+@media (max-width: 1023px) {
+  .hero {
+    min-height: auto;
+  }
+
+  .hero-text,
+  .hero-visual {
+    grid-column: 1 / -1;
+  }
+
+  .hero-visual {
+    width: min(100%, 34rem);
+  }
+}
+
+@media (max-width: 767px) {
+  /* 圖譜縮小到約 0.6 倍，字放大才讀得到 */
+  .hg-skill-label {
+    font-size: 16px;
+  }
+
+  .hg-work-label {
+    font-size: 19px;
+  }
+
+  .hero-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 1.25rem;
+  }
+
+  .light-graph {
+    opacity: 0.55;
+    mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.4) 60%, transparent 100%);
+  }
+
+  .hero {
+    min-height: auto;
+    padding-block: 3.5rem 4.5rem;
+  }
+}

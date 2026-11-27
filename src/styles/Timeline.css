@@ -1,0 +1,121 @@
+.timeline {
+  position: relative;
+  display: grid;
+  gap: 3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 縱向的連線：一條訊號線串起每個節點 */
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 0.6rem;
+  bottom: 0.6rem;
+  left: calc(13rem + 1.5rem + 5px);
+  width: 1px;
+  background: linear-gradient(var(--light), var(--signal) 40%, var(--border));
+}
+
+.timeline-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 13rem 11px minmax(0, 1fr);
+  column-gap: 1.5rem;
+  align-items: start;
+}
+
+.timeline-when {
+  display: grid;
+  gap: 0.35rem;
+  padding-top: 0.15rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  text-align: right;
+}
+
+.timeline-stage {
+  color: var(--signal);
+}
+
+.timeline-node {
+  width: 11px;
+  height: 11px;
+  margin-top: 0.4rem;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--text-muted);
+}
+
+.timeline-item.is-current .timeline-node {
+  background: var(--light);
+  border-color: var(--light);
+  box-shadow: 0 0 0 5px var(--glow);
+}
+
+/* 學歷：訊號色的空心節點，和工作經歷區分 */
+.timeline-item.is-edu .timeline-node {
+  border-color: var(--signal);
+  border-style: dashed;
+}
+
+.timeline-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.75rem;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.timeline-company {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.timeline-note {
+  margin: 0.25rem 0 0;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.timeline-points {
+  display: grid;
+  gap: 0.5rem;
+  margin: 1rem 0 0;
+  padding-left: 1.1rem;
+}
+
+.timeline-points li::marker {
+  color: var(--light);
+}
+
+@media (max-width: 767px) {
+  .timeline::before {
+    left: 5px;
+  }
+
+  .timeline-item {
+    grid-template-columns: 11px minmax(0, 1fr);
+    row-gap: 0.5rem;
+  }
+
+  .timeline-when {
+    grid-column: 2;
+    text-align: left;
+  }
+
+  .timeline-node {
+    grid-row: 1;
+    grid-column: 1;
+  }
+
+  .timeline-body {
+    grid-column: 2;
+  }
+}
