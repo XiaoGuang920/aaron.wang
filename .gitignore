@@ -3,6 +3,10 @@
 /.claude/skills/
 /.claude/settings.local.json
 
+# 公司作品：取得同意前只留在本機，不進 git、不部署
+/src/content/private/
+/src/content/_private-off/
+
 # dependencies
 /node_modules
 /.pnp
