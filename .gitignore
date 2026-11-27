@@ -1,5 +1,7 @@
-# skills
+# skills (third-party, see .claude/SKILLS.md)
 /skills
+/.claude/skills/
+/.claude/settings.local.json
 
 # dependencies
 /node_modules
