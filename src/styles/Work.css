@@ -1,0 +1,893 @@
+/* ---------------- Work grid (bento) ---------------- */
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.work-card.is-wide {
+  grid-column: span 2;
+}
+
+.work-card.is-feature {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+/* 2×2 的卡片讓示意圖區撐滿多出來的高度，其他卡片的示意圖區一律同高，
+   同一列的標題才會在同一條線上 */
+.work-card.is-feature .work-visual {
+  flex: 1;
+}
+
+.work-card.is-feature .work-diagram {
+  max-width: 380px;
+  max-height: 15rem;
+}
+
+.work-link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: transform 0.25s var(--ease), border-color 0.25s;
+}
+
+.work-link:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--light) 55%, var(--border));
+}
+
+.work-visual {
+  display: grid;
+  place-items: center;
+  height: 10.5rem;
+  padding: 1.25rem;
+  background:
+    radial-gradient(circle at 50% 50%, var(--glow), transparent 60%),
+    var(--surface-2);
+  border-bottom: 1px solid var(--border);
+}
+
+.work-card.is-feature .work-visual {
+  height: auto;
+  min-height: 10.5rem;
+}
+
+.work-diagram {
+  width: 100%;
+  max-width: 260px;
+  height: 100%;
+}
+
+.work-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  flex: 1;
+  padding: 1.25rem 1.35rem 1.4rem;
+}
+
+.work-meta {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.work-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.work-card:is(.is-wide, .is-feature) .work-title {
+  font-size: clamp(1.3rem, 2.2vw, 1.6rem);
+}
+
+.work-summary {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.work-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.work-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--light-ink);
+}
+
+.work-more svg {
+  transition: translate 0.2s var(--ease);
+}
+
+.work-link:hover .work-more svg {
+  translate: 3px 0;
+}
+
+.work-footer {
+  margin-top: 2rem;
+}
+
+@media (max-width: 1023px) {
+  .work-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 639px) {
+  .work-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .work-card:is(.is-wide, .is-feature) {
+    grid-column: auto;
+  }
+}
+
+/* ---------------- Diagram ---------------- */
+.wd-line {
+  stroke: var(--signal);
+  stroke-width: 1.5;
+  opacity: 0.45;
+}
+
+.wd-faint {
+  opacity: 0.2;
+}
+
+.wd-dash {
+  stroke-dasharray: 3 5;
+}
+
+.wd-pulse {
+  stroke: var(--light);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 6 220;
+  stroke-dashoffset: 226;
+  animation: wd-pulse 2.8s linear infinite;
+}
+
+.wd-pulse-long {
+  stroke-dasharray: 10 260;
+  stroke-dashoffset: 270;
+  animation-name: wd-pulse-long;
+}
+
+.wd-pulse-ring {
+  stroke-dasharray: 14 175;
+  animation-name: wd-pulse-ring;
+  animation-duration: 3.2s;
+}
+
+.wd-node {
+  fill: var(--text-muted);
+}
+
+.wd-hub {
+  fill: var(--light);
+}
+
+.wd-glow {
+  fill: var(--glow);
+}
+
+.wd-box {
+  fill: var(--surface);
+  stroke: var(--border);
+  stroke-width: 1.5;
+}
+
+.wd-hub-rect {
+  fill: var(--light);
+}
+
+.wd-screen {
+  fill: var(--surface);
+  stroke: var(--border);
+  stroke-width: 1.5;
+}
+
+.wd-label {
+  font: 500 11px var(--font-mono);
+  fill: var(--text-muted);
+}
+
+.wd-track {
+  fill: var(--surface);
+  stroke: var(--border);
+}
+
+.wd-bar {
+  fill: var(--light);
+  transform-box: fill-box;
+  transform-origin: left;
+  animation: wd-bar 3.4s var(--ease) infinite alternate;
+}
+
+@keyframes wd-pulse {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes wd-pulse-long {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes wd-pulse-ring {
+  to {
+    stroke-dashoffset: -189;
+  }
+}
+
+/* 長條縮短＝成本下降 */
+@keyframes wd-bar {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0.6);
+  }
+}
+
+
+@media (max-width: 639px) {
+  .work-card.is-feature {
+    grid-row: auto;
+  }
+}
+
+/* ---------------- Case page（文章） ----------------
+   所有區塊共用同一條左右邊界：標題、示意圖、三欄區（側欄｜內文｜目錄）、上下篇都等寬。
+   文字欄寬由欄位本身決定（約 42rem），不另外設 max-width，避免邊界參差。 */
+.case {
+  --case-meta: 13rem;
+  --case-toc: 13rem;
+  --case-gap: clamp(2rem, 4vw, 3.5rem);
+  padding-block: clamp(2.5rem, 7vw, 4.5rem) clamp(4rem, 10vw, 7rem);
+}
+
+/* 案例頁還在載入時先佔住一個畫面高，頁尾不會往上跳 */
+.case-loading {
+  min-height: 100svh;
+}
+
+.case-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.case-back:hover {
+  color: var(--text);
+}
+
+.case-head {
+  display: grid;
+  gap: 1rem;
+}
+
+.case-head > * {
+  max-width: 50rem;
+}
+
+.case-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.case-summary {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--text-muted);
+  text-wrap: pretty;
+}
+
+.case-readtime {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.case-visual {
+  display: grid;
+  place-items: center;
+  height: clamp(10rem, 22vw, 15rem);
+  margin-block: 2.25rem clamp(2.5rem, 5vw, 3.5rem);
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(circle at 50% 50%, var(--glow), transparent 60%),
+    var(--surface-2);
+}
+
+.case-visual .work-diagram {
+  max-width: 440px;
+}
+
+.case-layout {
+  display: grid;
+  grid-template-columns: var(--case-meta) minmax(0, 1fr) var(--case-toc);
+  column-gap: var(--case-gap);
+  align-items: start;
+}
+
+/* ---- 側欄 ---- */
+.case-meta,
+.case-toc {
+  position: sticky;
+  top: 6rem;
+}
+
+.case-meta dl {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0;
+}
+
+.case-meta dt,
+.case-toc-title {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--signal);
+}
+
+.case-meta dd {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.case-meta .work-tags {
+  margin: 0;
+}
+
+.case-links {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.case-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 32px;
+  color: var(--light-ink);
+  font-weight: 500;
+}
+
+.case-links svg {
+  font-size: 0.75em;
+}
+
+/* ---- 目錄 ---- */
+.case-toc ol {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-left: 1px solid var(--border);
+}
+
+.case-toc a {
+  display: block;
+  margin-left: -1px;
+  padding: 0.35rem 0 0.35rem 0.9rem;
+  border-left: 2px solid transparent;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.case-toc a:hover {
+  color: var(--text);
+}
+
+.case-toc a.is-active {
+  color: var(--text);
+  border-left-color: var(--light-ink);
+}
+
+/* ---- 內文 ---- */
+.article {
+  min-width: 0;
+  font-size: 1.075rem;
+  line-height: 1.85;
+}
+
+.article > * {
+  margin: 0;
+}
+
+.article > * + * {
+  margin-top: 1.15em;
+}
+
+.article p {
+  text-wrap: pretty;
+}
+
+.article h2 {
+  margin-top: 2.6em;
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.4vw, 1.55rem);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  scroll-margin-top: 6rem;
+}
+
+.article > h2:first-child {
+  margin-top: 0;
+}
+
+.article h2 + * {
+  margin-top: 0.75em;
+}
+
+.article ul,
+.article ol {
+  display: grid;
+  gap: 0.6em;
+  padding-left: 1.2rem;
+}
+
+.article ul {
+  list-style: disc;
+}
+
+.article ul li::marker {
+  color: var(--light);
+}
+
+/* 步驟：編號圓點，沿用光點的意象 */
+.article-steps {
+  counter-reset: step;
+  padding-left: 0 !important;
+  list-style: none;
+}
+
+.article-steps li {
+  counter-increment: step;
+  position: relative;
+  padding-left: 2.6rem;
+}
+
+.article-steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0.2em;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  font: 500 0.78rem/1 var(--font-mono);
+  color: var(--signal);
+}
+
+.article-note {
+  padding: 1rem 1.25rem;
+  border-left: 3px solid var(--light);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--surface);
+  font-weight: 500;
+}
+
+.article-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--border);
+}
+
+.article-stats div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  padding: 1.1rem 1.2rem;
+  background: var(--surface);
+}
+
+.article-stats dt {
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.article-stats dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--light-ink);
+}
+
+.article-figure {
+  margin-block: 2em;
+}
+
+.article-figure > img,
+.article-figure > svg {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.article-figure.is-diagram > svg {
+  height: 15rem;
+  max-width: none;
+  padding: 1.5rem;
+  background:
+    radial-gradient(circle at 50% 50%, var(--glow), transparent 60%),
+    var(--surface-2);
+}
+
+.article-figure figcaption {
+  margin-top: 0.7rem;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+/* ---- 文章內的架構圖、流程圖（ArticleChart） ---- */
+.article-chart {
+  margin-block: 2em;
+}
+
+.article-chart-frame {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(circle at 50% 45%, var(--glow), transparent 65%),
+    var(--surface-2);
+}
+
+.article-chart-frame:focus-visible {
+  outline: 2px solid var(--light-ink);
+  outline-offset: 2px;
+}
+
+.article-chart svg {
+  display: block;
+  width: 100%;
+  min-width: var(--chart-min);
+  height: auto;
+  padding: 1rem;
+  overflow: visible;
+}
+
+.article-chart figcaption {
+  margin-top: 0.7rem;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.ac-box {
+  fill: var(--surface);
+  stroke: var(--border);
+  stroke-width: 1.2;
+}
+
+.ac-node.is-light .ac-box {
+  stroke: var(--light);
+  stroke-width: 1.6;
+}
+
+.ac-halo {
+  fill: var(--glow);
+}
+
+.ac-node.is-dashed .ac-box {
+  fill: none;
+  stroke: var(--text-muted);
+  stroke-dasharray: 5 4;
+}
+
+.ac-label {
+  font: 600 14px var(--font-body);
+  fill: var(--text);
+  text-anchor: middle;
+}
+
+.ac-sub {
+  font: 500 11px var(--font-mono);
+  fill: var(--text-muted);
+  text-anchor: middle;
+}
+
+.ac-sub.is-start {
+  text-anchor: start;
+}
+
+.ac-node.is-dashed .ac-label {
+  fill: var(--text-muted);
+}
+
+.ac-edge {
+  fill: none;
+  stroke: var(--signal);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+
+.ac-edge.is-dashed {
+  stroke: var(--text-muted);
+  stroke-dasharray: 5 4;
+}
+
+.ac-arrow {
+  fill: var(--signal);
+}
+
+.ac-arrow.is-muted {
+  fill: var(--text-muted);
+}
+
+.ac-arrow.is-light {
+  fill: var(--light);
+}
+
+.ac-edge-label {
+  font: 500 11px var(--font-mono);
+  fill: var(--text-muted);
+  text-anchor: middle;
+}
+
+.ac-group rect {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 1.2;
+  stroke-dasharray: 6 5;
+}
+
+.ac-group text {
+  font: 500 11px var(--font-mono);
+  fill: var(--text-muted);
+}
+
+/* 線框 */
+.ac-glow {
+  fill: var(--glow);
+}
+
+.ac-map-road {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+
+.ac-fill {
+  fill: var(--surface-2);
+}
+
+.ac-ink {
+  fill: var(--border);
+}
+
+.ac-ink-solid {
+  fill: var(--text-muted);
+}
+
+.ac-lit {
+  fill: var(--light);
+}
+
+.ac-lit-soft {
+  fill: var(--glow);
+  stroke: var(--light);
+  stroke-width: 1.2;
+}
+
+.ac-play {
+  fill: var(--text-muted);
+}
+
+.ac-clock {
+  font: 600 26px var(--font-mono);
+  fill: var(--text);
+}
+
+.ac-swipe {
+  fill: none;
+  stroke: var(--light);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ac-panel-title {
+  font: 700 14px var(--font-body);
+  fill: var(--text);
+}
+
+.ac-panel-note {
+  font: 500 11px var(--font-mono);
+  fill: var(--text-muted);
+}
+
+/* 全息投影 */
+.ac-ray {
+  stroke: var(--light);
+  stroke-width: 1.3;
+  opacity: 0.75;
+}
+
+.ac-ray.is-virtual {
+  stroke: var(--text-muted);
+  stroke-dasharray: 3 5;
+  opacity: 0.6;
+}
+
+.ac-glass {
+  stroke: var(--signal);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.ac-ghost {
+  fill: var(--glow);
+  stroke: var(--light);
+  stroke-width: 1.4;
+  stroke-dasharray: 4 3;
+}
+
+/* ---- 上一篇／下一篇 ---- */
+.case-pager {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: clamp(3.5rem, 8vw, 5rem);
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+
+.case-pager-link {
+  display: grid;
+  gap: 0.4rem;
+  padding: 1.1rem 1.3rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  transition: border-color 0.2s, transform 0.2s var(--ease);
+}
+
+.case-pager-link:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--light) 55%, var(--border));
+}
+
+.case-pager-link span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.case-pager-link strong {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.case-pager-link.is-next {
+  text-align: right;
+}
+
+.case-pager-link.is-next span {
+  justify-content: flex-end;
+}
+
+/* 中寬度：收掉目錄，保留側欄 */
+@media (max-width: 1179px) {
+  .case-layout {
+    grid-template-columns: var(--case-meta) minmax(0, 1fr);
+  }
+
+  .case-toc {
+    display: none;
+  }
+}
+
+/* 窄螢幕：側欄改成內文上方的資訊卡 */
+@media (max-width: 767px) {
+  .case-layout {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2.5rem;
+  }
+
+  .case-meta {
+    position: static;
+    padding: 1.1rem 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .case-meta dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 1.25rem;
+  }
+
+  .case-meta-wide {
+    grid-column: 1 / -1;
+  }
+
+  .article {
+    font-size: 1.025rem;
+  }
+
+  .case-links a {
+    min-height: 44px;
+  }
+
+  .article-figure.is-diagram > svg {
+    height: 11rem;
+    padding: 1rem;
+  }
+
+  .case-pager {
+    grid-template-columns: 1fr;
+  }
+}
