@@ -61,15 +61,19 @@ const privateGraph = Object.values(import.meta.glob("./private/work.js", { eager
 
 const publicGraph = {
   works: [
+    { slug: "hajimi", x: 415, y: 160, label: "right", name: { zh: "哈基咪", en: "Hajimi" } },
     { slug: "wall", x: 150, y: 215, label: "left", name: { zh: "Wall 手言合", en: "Wall" } },
-    { slug: "review-assistant", x: 450, y: 305, label: "right", name: { zh: "奧客終結者", en: "Review assistant" } },
+    { slug: "review-assistant", x: 430, y: 345, label: "right", name: { zh: "奧客終結者", en: "Review assistant" } },
   ],
   skills: [
     { id: "Random Forest", x: 40, y: 120, label: "above-start", works: ["wall"] },
     { id: "MediaPipe", x: 60, y: 340, label: "below", works: ["wall"] },
-    { id: "Laravel", x: 300, y: 90, label: "above", works: ["wall", "review-assistant"] },
+    { id: "Laravel", x: 215, y: 75, label: "above", works: ["wall", "review-assistant"] },
     { id: "Python", x: 290, y: 455, label: "below", works: ["wall", "review-assistant"] },
-    { id: "ChatGPT API", x: 520, y: 140, label: "above", works: ["review-assistant"] },
+    { id: "Vue 3", x: 360, y: 55, label: "above", works: ["hajimi"] },
+    { id: ".NET", x: 530, y: 75, label: "above", works: ["hajimi"] },
+    { id: "PostgreSQL", x: 535, y: 190, label: "below", works: ["hajimi"] },
+    { id: "ChatGPT API", x: 535, y: 285, label: "above", works: ["review-assistant"] },
     { id: "Selenium", x: 540, y: 440, label: "below", works: ["review-assistant"] },
   ],
 };
