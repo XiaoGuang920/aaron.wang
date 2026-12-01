@@ -2,7 +2,7 @@
 
 王仁哲（Aaron Wang）的個人網站：https://xiaoguang920.github.io/aaron.wang/
 
-我是軟體工程師，主要做 AI Agent、知識圖譜、資料管線與雲端架構。網站放我的經歷、作品案例與分享。視覺主題是「光點圖譜」，每個作品是一個節點，連線是它用到的技術。
+我是軟體工程師，主要做 AI Agent、知識圖譜、資料管線與雲端架構。網站放我的經歷、作品案例與分享。視覺主題是「光點圖譜」，每個作品是一個節點，連線是它用到的技術。指到作品時，光會沿著連線傳到它的技術，以及共用這些技術的其他作品。
 
 網站有中文與英文兩種語言，也有深色與淺色兩套主題，預設跟著系統設定。
 
@@ -17,6 +17,7 @@
 - React 19，React Router 7（data router）
 - Vite 8
 - 手寫 CSS 與 design tokens；Tailwind CSS 4 只提供 preflight
+- three.js：桌機的首頁作品圖譜，首屏之後才載入；手機、開啟減少動態效果或 WebGL 無法使用時改用 SVG
 - FontAwesome、simple-icons
 - 部署在 GitHub Pages
 
@@ -55,7 +56,7 @@ src/
   theme/        主題切換
   templates/    頁面與元件
   styles/       元件 CSS
-  utils/        base path、預先載入
+  utils/        3D 圖譜場景、base path、預先載入
   images/       build 時 import 的技術 icon
 public/         favicon、manifest、作品圖片
 404.html        GitHub Pages 深層連結轉址
