@@ -6,6 +6,23 @@ const privateWork = Object.values(import.meta.glob("./private/work.js", { eager:
 
 const publicWork = [
   {
+    slug: "hajimi",
+    featured: true,
+    year: "2026",
+    org: { zh: "個人作品", en: "Side project" },
+    diagram: "stream",
+    tags: ["Vue 3", ".NET 10", "PostgreSQL", "PWA"],
+    title: { zh: "哈基咪：毛孩營養照護系統", en: "Hajimi: nutrition and care for cats and dogs" },
+    summary: {
+      zh: "記下毛孩的每一餐，自動算出營養攝取，並提醒疫苗與回診。從需求分析做到上線，由 Claude Code 依我的設計開發。",
+      en: "Logs each meal, works out a pet's nutrition and sends care reminders. Taken from requirements to deployment, with Claude Code building to my design.",
+    },
+    role: {
+      zh: "需求分析、系統設計與驗收（程式由 Claude Code 開發）",
+      en: "Requirements, system design and acceptance (code written with Claude Code)",
+    },
+  },
+  {
     slug: "wall",
     featured: true,
     year: "2022",
