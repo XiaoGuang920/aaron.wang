@@ -713,6 +713,53 @@
   stroke-dasharray: 5 4;
 }
 
+/* 指到節點：它的連線亮起來，光沿箭頭方向流動；其他節點與連線淡出 */
+:is(.ac-node, .ac-flow, .ac-edge-label) {
+  transition: opacity 0.2s;
+}
+
+:is(.ac-node, .ac-flow).is-off {
+  opacity: 0.35;
+}
+
+.ac-flow.is-on .ac-edge {
+  stroke: var(--light);
+}
+
+.ac-node.is-on .ac-box {
+  stroke: var(--light);
+}
+
+.ac-pulse {
+  fill: none;
+  stroke: var(--light);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 8 92;
+  stroke-dashoffset: 100;
+  animation: ac-pulse 1.6s linear infinite;
+}
+
+.ac-pulse.is-both {
+  animation-direction: alternate;
+}
+
+@keyframes ac-pulse {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 8;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ac-pulse {
+    display: none;
+  }
+}
+
 .ac-arrow {
   fill: var(--signal);
 }

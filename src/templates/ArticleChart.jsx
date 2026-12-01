@@ -1,9 +1,10 @@
-import { useId } from "react";
+import { useId, useState } from "react";
 
 import { useLanguage } from "../i18n/LanguageProvider";
 import { findDiagram } from "../content/diagrams";
 
 // 案例文章裡的架構圖與流程圖。資料在 src/content/diagrams.js。
+// 用滑鼠指到流程圖的節點時，會標出它的連線與相連的節點；圖本身不靠這個也讀得懂。
 // 手機上圖會維持可讀的最小寬度，改成在框內左右捲動。
 
 const BOX_W = 110;
@@ -22,12 +23,12 @@ function clip(node, [tx, ty], gap) {
   return [node.x + dx * s, node.y + dy * s];
 }
 
-function Node({ node, t }) {
+function Node({ node, t, state, ...events }) {
   const { w, h } = sizeOf(node);
   const x = node.x - w / 2;
   const y = node.y - h / 2;
   return (
-    <g className={`ac-node${node.tone ? ` is-${node.tone}` : ""}`}>
+    <g className={`ac-node${node.tone ? ` is-${node.tone}` : ""}${state}`} {...events}>
       {node.tone === "light" ? <rect x={x - 5} y={y - 5} width={w + 10} height={h + 10} rx="14" className="ac-halo" /> : null}
       <rect x={x} y={y} width={w} height={h} rx="10" className="ac-box" />
       <text x={node.x} y={node.sub ? node.y - 3 : node.y + 5} className="ac-label">
@@ -44,6 +45,14 @@ function Node({ node, t }) {
 
 function FlowChart({ diagram, t, markerId }) {
   const { nodes, edges, groups = [] } = diagram;
+  const [active, setActive] = useState(null);
+
+  const touches = (edge) => edge.from === active || edge.to === active;
+  const related = new Set([active, ...edges.filter(touches).flatMap((edge) => [edge.from, edge.to])]);
+  const stateOf = (isOn) => {
+    if (!active) return "";
+    return isOn ? " is-on" : " is-off";
+  };
   return (
     <>
       {groups.map((group) => (
@@ -61,15 +70,18 @@ function FlowChart({ diagram, t, markerId }) {
         const start = clip(from, via[0] ?? [to.x, to.y], edge.both ? 7 : 3);
         const end = clip(to, via.at(-1) ?? [from.x, from.y], 7);
         const points = [start, ...via, end].map((point) => point.join(",")).join(" ");
-        const marker = `url(#${markerId}${edge.dashed ? "-muted" : ""})`;
+        const isOn = active !== null && touches(edge);
+        const tone = edge.dashed ? "-muted" : "";
+        const marker = `url(#${markerId}${isOn ? "-light" : tone})`;
         return (
-          <g key={`${edge.from}-${edge.to}`}>
+          <g key={`${edge.from}-${edge.to}`} className={`ac-flow${stateOf(isOn)}`}>
             <polyline
               points={points}
               className={`ac-edge${edge.dashed ? " is-dashed" : ""}`}
               markerEnd={marker}
               markerStart={edge.both ? marker : undefined}
             />
+            {isOn ? <polyline points={points} pathLength="100" className={`ac-pulse${edge.both ? " is-both" : ""}`} /> : null}
             {edge.label ? (
               <text x={edge.labelAt[0]} y={edge.labelAt[1]} className="ac-edge-label">
                 {t(edge.label)}
@@ -79,7 +91,14 @@ function FlowChart({ diagram, t, markerId }) {
         );
       })}
       {Object.entries(nodes).map(([id, node]) => (
-        <Node key={id} node={node} t={t} />
+        <Node
+          key={id}
+          node={node}
+          t={t}
+          state={stateOf(related.has(id))}
+          onPointerEnter={(event) => event.pointerType === "mouse" && setActive(id)}
+          onPointerLeave={() => setActive(null)}
+        />
       ))}
     </>
   );
