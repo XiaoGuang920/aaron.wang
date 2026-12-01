@@ -143,7 +143,8 @@ function WorkPage() {
         <p className="case-readtime">{ui("work.readtime").replace("{n}", readingMinutes(blocks, lang))}</p>
       </header>
 
-      <div className="case-visual" aria-hidden="true">
+      {/* key：換到另一篇時示意圖重播一次 */}
+      <div key={slug} className="case-visual" aria-hidden="true">
         <WorkDiagram type={item.diagram} />
       </div>
 

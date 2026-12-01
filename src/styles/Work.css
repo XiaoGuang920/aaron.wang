@@ -171,19 +171,31 @@
   stroke-linecap: round;
   stroke-dasharray: 6 220;
   stroke-dashoffset: 226;
-  animation: wd-pulse 2.8s linear infinite;
+  opacity: 0;
 }
 
 .wd-pulse-long {
   stroke-dasharray: 10 260;
   stroke-dashoffset: 270;
-  animation-name: wd-pulse-long;
+  --wd-name: wd-pulse-long;
 }
 
 .wd-pulse-ring {
   stroke-dasharray: 14 175;
-  animation-name: wd-pulse-ring;
-  animation-duration: 3.2s;
+  --wd-name: wd-pulse-ring;
+  --wd-time: 3.2s;
+}
+
+/* 指到卡片才播放，離開就停；案例頁的示意圖只播一次 */
+:is(.work-link:hover, .work-link:focus-visible) .wd-pulse {
+  opacity: 1;
+  animation: var(--wd-name, wd-pulse) var(--wd-time, 2.8s) linear infinite;
+}
+
+.case-visual .wd-pulse {
+  animation:
+    var(--wd-name, wd-pulse) var(--wd-time, 2.8s) linear,
+    wd-visible var(--wd-time, 2.8s) linear;
 }
 
 .wd-node {
@@ -228,7 +240,23 @@
   fill: var(--light);
   transform-box: fill-box;
   transform-origin: left;
-  animation: wd-bar 3.4s var(--ease) infinite alternate;
+  transition: transform 0.9s var(--ease);
+}
+
+:is(.work-link:hover, .work-link:focus-visible) .wd-bar {
+  transform: scaleX(0.6);
+}
+
+.case-visual .wd-bar {
+  animation: wd-bar 1.2s var(--ease) 0.4s forwards;
+}
+
+/* 光走完就收起來 */
+@keyframes wd-visible {
+  from,
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes wd-pulse {
