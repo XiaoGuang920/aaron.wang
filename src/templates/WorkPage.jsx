@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useLocation, useParams, useViewTransitionState } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowLeft, faArrowRight, faArrowUpRightFromSquare } from "@fortawesome/free-solid-svg-icons";
 
@@ -101,6 +101,9 @@ function WorkPage() {
   const { slug } = useParams();
   const { lang, t, ui } = useLanguage();
   const item = findWork(slug);
+  // 從圖譜或卡片點進來時，各接續一個元素；上下篇與返回只做整頁淡化
+  const { state } = useLocation();
+  const sharedFrom = useViewTransitionState(`/work/${slug}`) ? state?.from : null;
   const blocks = useMemo(() => t(findArticle(slug)) ?? [], [slug, t]);
 
   // 小標的 id 只依順序編號，切換語言時目錄位置不變
@@ -134,6 +137,12 @@ function WorkPage() {
 
       <header className="case-head">
         <p className="eyebrow">
+          {/* 從首頁圖譜點進來時，節點的光會停在這裡；只在換頁時命名，不影響主題切換 */}
+          <span
+            className="case-light"
+            style={sharedFrom === "graph" ? { viewTransitionName: "work-light" } : undefined}
+            aria-hidden="true"
+          />
           {item.year} · {t(item.org)}
         </p>
         <h1 id="case-title" className="case-title">
@@ -145,7 +154,7 @@ function WorkPage() {
 
       {/* key：換到另一篇時示意圖重播一次 */}
       <div key={slug} className="case-visual" aria-hidden="true">
-        <WorkDiagram type={item.diagram} />
+        <WorkDiagram type={item.diagram} isShared={sharedFrom === "card"} />
       </div>
 
       <div className="case-layout">

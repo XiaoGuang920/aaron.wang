@@ -342,6 +342,17 @@
   text-wrap: balance;
 }
 
+/* 和 Hero 的光點同一個樣子 */
+.case-light {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 0.8rem;
+  border-radius: 50%;
+  background: var(--light);
+  box-shadow: 0 0 0 4px var(--glow);
+}
+
 .case-summary {
   margin: 0;
   font-size: 1.15rem;

@@ -3,6 +3,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
 
 import WorkDiagram from "./WorkDiagram";
+import { isPlainClick } from "../utils/plainClick";
 import { loadWorkPage } from "../utils/preload";
 import { useLanguage } from "../i18n/LanguageProvider";
 
@@ -11,9 +12,23 @@ import "../styles/Work.css";
 export function WorkCard({ item, index = 0, size = "" }) {
   const { t, ui } = useLanguage();
 
+  // 點下的那張卡片才命名。畫面外的元素也會被轉場抓到，不能每張都掛著名稱
+  const onClick = (event) => {
+    if (!isPlainClick(event)) return;
+    event.currentTarget.querySelector(".work-diagram").style.viewTransitionName = "work-diagram";
+  };
+
   return (
     <li className={`work-card ${size ? `is-${size}` : ""}`}>
-      <Link viewTransition to={`/work/${item.slug}`} className="work-link" onPointerEnter={loadWorkPage} onFocus={loadWorkPage}>
+      <Link
+        viewTransition
+        to={`/work/${item.slug}`}
+        state={{ from: "card" }}
+        className="work-link"
+        onClick={onClick}
+        onPointerEnter={loadWorkPage}
+        onFocus={loadWorkPage}
+      >
         <div className="work-visual">
           <WorkDiagram type={item.diagram} />
         </div>

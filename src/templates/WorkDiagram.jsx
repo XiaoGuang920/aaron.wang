@@ -1,5 +1,6 @@
 // 作品卡片上的小示意圖：只表達概念，不是實際架構圖。
 // 平常靜止，指到（或 Tab 到）作品卡時光點才沿線流動；案例頁的示意圖進場播一次。
+// isShared：換頁時讓卡片和案例頁的示意圖接續（View Transition 的 work-diagram）。
 
 function Graph() {
   const leaves = [
@@ -111,10 +112,16 @@ function Gesture() {
 
 const DIAGRAMS = { graph: Graph, lanes: Lanes, pipeline: Pipeline, stream: Stream, gesture: Gesture };
 
-function WorkDiagram({ type }) {
+function WorkDiagram({ type, isShared = false }) {
   const Diagram = DIAGRAMS[type] ?? Graph;
   return (
-    <svg className="work-diagram" viewBox="0 0 240 140" aria-hidden="true" focusable="false">
+    <svg
+      className="work-diagram"
+      style={isShared ? { viewTransitionName: "work-diagram" } : undefined}
+      viewBox="0 0 240 140"
+      aria-hidden="true"
+      focusable="false"
+    >
       <Diagram />
     </svg>
   );

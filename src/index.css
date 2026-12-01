@@ -278,6 +278,23 @@ a {
   animation-timing-function: var(--ease);
 }
 
+/* 接續的元素：圖譜節點的光 → 案例頁的光點；卡片的示意圖 → 案例頁的示意圖 */
+::view-transition-group(work-light),
+::view-transition-group(work-diagram) {
+  animation-duration: 0.45s;
+  animation-timing-function: var(--ease);
+}
+
+::view-transition-old(work-light),
+::view-transition-new(work-light),
+::view-transition-old(work-diagram),
+::view-transition-new(work-diagram) {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  animation-duration: 0.25s;
+}
+
 @keyframes theme-reveal {
   from {
     clip-path: circle(0 at var(--vt-x) var(--vt-y));
@@ -300,5 +317,10 @@ a {
     animation-delay: 0s !important;
     transition-duration: 0.01ms !important;
     transition-delay: 0s !important;
+  }
+
+  /* 上面的 * 選不到轉場的虛擬元素；只留整頁淡化，不移動元素 */
+  ::view-transition-group(*) {
+    animation: none !important;
   }
 }
