@@ -56,14 +56,15 @@ export const facts = [
 
 // Hero 右側的光點圖譜：中心是我，琥珀節點是作品（可點進案例），灰色節點是用到的技術。
 // 座標在 600×520 的 viewBox 裡；label 決定文字放在節點的哪一側。
+// z 是 3D 版的深度（正值靠近鏡頭），技術會跟著所屬作品的深度；改座標或 z 時，要看轉動時文字有沒有重疊。
 // 公開版只有個人作品；private/work.js 若有 heroGraph（含友達作品）會取代這份。
 const privateGraph = Object.values(import.meta.glob("./private/work.js", { eager: true }))[0]?.heroGraph;
 
 const publicGraph = {
   works: [
-    { slug: "hajimi", x: 415, y: 160, label: "right", name: { zh: "哈基咪", en: "Hajimi" } },
-    { slug: "wall", x: 150, y: 215, label: "left", name: { zh: "Wall 手言合", en: "Wall" } },
-    { slug: "review-assistant", x: 430, y: 345, label: "right", name: { zh: "奧客終結者", en: "Review assistant" } },
+    { slug: "hajimi", x: 415, y: 160, z: 90, label: "right", name: { zh: "哈基咪", en: "Hajimi" } },
+    { slug: "wall", x: 150, y: 215, z: -150, label: "left", name: { zh: "Wall 手言合", en: "Wall" } },
+    { slug: "review-assistant", x: 430, y: 345, z: -150, label: "right", name: { zh: "奧客終結者", en: "Review assistant" } },
   ],
   skills: [
     { id: "Random Forest", x: 40, y: 120, label: "above-start", works: ["wall"] },

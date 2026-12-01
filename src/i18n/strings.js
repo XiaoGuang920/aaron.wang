@@ -18,6 +18,8 @@ const strings = {
     "hero.cta.work": "看作品",
     "hero.motto.label": "座右銘",
     "hero.graph": "作品圖譜：點選作品閱讀全文",
+    "hero.pause": "暫停圖譜動畫",
+    "hero.play": "播放圖譜動畫",
     "hero.facts": "成果",
 
     "now.eyebrow": "Now",
@@ -94,6 +96,8 @@ const strings = {
     "hero.cta.work": "See the work",
     "hero.motto.label": "Motto",
     "hero.graph": "Map of my work: pick a project to read about it",
+    "hero.pause": "Pause the map animation",
+    "hero.play": "Play the map animation",
     "hero.facts": "Results",
 
     "now.eyebrow": "Now",

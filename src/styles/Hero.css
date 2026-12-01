@@ -51,6 +51,7 @@
 }
 
 .hero-visual {
+  position: relative;
   grid-column: 7 / -1;
 }
 
@@ -82,7 +83,7 @@
   stroke-linecap: round;
   stroke-dasharray: 5 95;
   stroke-dashoffset: 100;
-  animation: hg-pulse 3.2s linear infinite;
+  animation: hg-pulse 8s linear infinite;
 }
 
 .hg-skill circle {
@@ -103,7 +104,7 @@
   opacity: 0.4;
   transform-box: fill-box;
   transform-origin: center;
-  animation: hg-ring 3.2s var(--ease) infinite;
+  animation: hg-ring 8s var(--ease) infinite;
 }
 
 .hg-hub-glow,
@@ -157,8 +158,24 @@
   fill: var(--light-ink);
 }
 
+/* 光先到技術，再到共用技術的作品，所以晚一點才亮 */
+.hg-skill.is-lit :is(circle, .hg-skill-label) {
+  transition-delay: 0.2s;
+}
+
+.hg-edge.is-near {
+  stroke: var(--light);
+  opacity: 0.5;
+  transition-delay: 0.4s;
+}
+
 .hg-work.is-lit .hg-work-glow {
   transform: scale(1.6);
+}
+
+.hg-work.is-near .hg-work-glow {
+  transform: scale(1.25);
+  transition-delay: 0.6s;
 }
 
 .is-dim,
@@ -171,8 +188,100 @@
   opacity: 0.45;
 }
 
-g.is-dim .hg-pulse {
+g.is-dim .hg-pulse,
+.is-paused .hg-pulse {
   opacity: 0;
+}
+
+.is-paused :is(.hg-pulse, .hg-hub-ring) {
+  animation: none;
+}
+
+/* 換頁時帶去案例頁的光點；平常看不見 */
+.hg-spark {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--light);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 自動播放超過 5 秒的動態要能暫停 */
+.hg-pause {
+  position: absolute;
+  right: 0;
+  top: 100%; /* 放在圖譜下方的間距裡，不壓到節點的字 */
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: color 0.15s, background-color 0.15s;
+}
+
+.hg-pause:hover {
+  color: var(--text);
+  background: var(--surface-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hg-pause {
+    display: none;
+  }
+}
+
+/* ---------------- 3D 圖譜（heroScene.js） ---------------- */
+.hero-graph {
+  position: relative;
+}
+
+/* 比 SVG 大 30%（heroScene.js 的 PAD），光暈才不會被切掉 */
+.hg-canvas {
+  position: absolute;
+  top: -15%;
+  left: -15%;
+  width: 130%;
+  height: 130%;
+  max-width: none;
+  pointer-events: none;
+  animation: hg-canvas-in 0.4s linear;
+}
+
+.hero-graph svg {
+  position: relative;
+}
+
+.hero-graph :is(.hg-skill circle, .hg-hub, .hg-work-glow, .hg-work-core) {
+  transition: opacity 0.4s, fill 0.3s, transform 0.3s var(--ease);
+}
+
+/* 光點與連線改由 WebGL 畫，SVG 只留文字、點擊範圍與焦點框 */
+.hero-graph.is-3d :is(.hg-edge, .hg-trunk, .hg-pulse, .hg-skill circle, .hg-hub, .hg-work-glow, .hg-work-core) {
+  opacity: 0;
+}
+
+.hero-graph.is-3d :is(.hg-pulse, .hg-hub-ring) {
+  animation: none;
+}
+
+.hero-graph :is(.hg-skill-label, .hg-work-label) {
+  transition: fill 0.3s, opacity 0.25s;
+}
+
+.hero-graph.is-flying :is(.hg-skill-label, .hg-work-label) {
+  opacity: 0;
+}
+
+@keyframes hg-canvas-in {
+  from {
+    opacity: 0;
+  }
 }
 
 /* ---------------- 成果數字 ---------------- */
@@ -334,7 +443,9 @@ g.is-dim .hg-pulse {
   }
 }
 
+/* 8 秒傳一次，其餘時間光停在中心底下 */
 @keyframes hg-pulse {
+  14%,
   to {
     stroke-dashoffset: 0;
   }
@@ -345,6 +456,7 @@ g.is-dim .hg-pulse {
     transform: scale(0.7);
     opacity: 0.6;
   }
+  18%,
   100% {
     transform: scale(1.5);
     opacity: 0;
