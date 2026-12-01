@@ -1,10 +1,10 @@
 import { useEffect, useRef } from "react";
 
-// 主視覺光點圖譜：緩慢漂移的光點與連線，滑鼠靠近時點亮附近的節點。
-// reduced-motion 或省流量模式只畫一張靜態圖；離開畫面或分頁隱藏時暫停。
+// Hero 背景的光點：平常靜止，只有滑鼠靠近時點亮附近的節點，光淡去後就停止重畫。
+// 琥珀色留給前景的作品圖譜，背景平時只用灰與青。
+// reduced-motion 或省流量模式不跟著滑鼠變化；離開畫面或分頁隱藏時暫停。
 const LINK_DISTANCE = 150;
 const POINTER_RADIUS = 170;
-const LIT_RATIO = 0.14;
 
 const readColors = () => {
   const style = getComputedStyle(document.documentElement);
@@ -27,10 +27,7 @@ function createNodes(width, height) {
   return Array.from({ length: count }, () => ({
     x: random() * width,
     y: random() * height,
-    vx: (random() - 0.5) * 0.18,
-    vy: (random() - 0.5) * 0.18,
     r: 1.1 + random() * 1.5,
-    lit: random() < LIT_RATIO,
     glow: 0,
   }));
 }
@@ -92,15 +89,15 @@ function LightGraph({ targetRef }) {
       }
 
       for (const node of nodes) {
-        const lit = node.lit || node.glow > 0.05;
+        const lit = node.glow > 0.05;
         if (lit) {
-          ctx.globalAlpha = 0.18 + node.glow * 0.25;
+          ctx.globalAlpha = node.glow * 0.4;
           ctx.fillStyle = colors.light;
           ctx.beginPath();
           ctx.arc(node.x, node.y, node.r * (3.2 + node.glow * 2), 0, Math.PI * 2);
           ctx.fill();
         }
-        ctx.globalAlpha = lit ? 0.95 : 0.55;
+        ctx.globalAlpha = 0.55 + node.glow * 0.4;
         ctx.fillStyle = lit ? colors.light : colors.muted;
         ctx.beginPath();
         ctx.arc(node.x, node.y, node.r * (1 + node.glow * 0.6), 0, Math.PI * 2);
@@ -110,20 +107,20 @@ function LightGraph({ targetRef }) {
     };
 
     const step = () => {
+      let isSettled = true;
       for (const node of nodes) {
-        node.x += node.vx;
-        node.y += node.vy;
-        if (node.x < -20) node.x = width + 20;
-        if (node.x > width + 20) node.x = -20;
-        if (node.y < -20) node.y = height + 20;
-        if (node.y > height + 20) node.y = -20;
-
         const dist = Math.hypot(node.x - pointer.x, node.y - pointer.y);
         const targetGlow = pointer.active ? Math.max(0, 1 - dist / POINTER_RADIUS) : 0;
-        node.glow += (targetGlow - node.glow) * 0.08;
+        const change = (targetGlow - node.glow) * 0.08;
+        if (Math.abs(change) < 0.0005) {
+          node.glow = targetGlow;
+        } else {
+          node.glow += change;
+          isSettled = false;
+        }
       }
       draw();
-      frame = window.requestAnimationFrame(step);
+      frame = isSettled ? null : window.requestAnimationFrame(step);
     };
 
     const start = () => {
@@ -141,10 +138,12 @@ function LightGraph({ targetRef }) {
       pointer.x = event.clientX - rect.left;
       pointer.y = event.clientY - rect.top;
       pointer.active = true;
+      start();
     };
 
     const onPointerLeave = () => {
       pointer.active = false;
+      start();
     };
 
     const onVisibility = () => (document.hidden ? stop() : start());
